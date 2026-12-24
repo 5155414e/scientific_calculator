@@ -8,7 +8,9 @@ The project explores how mathematical tools can help students understand calcula
 
 ## Demo
 
-[Try the current online prototype](https://quan-fx570ex-plus.plushwasp128.chatgpt.site) (access may require permission).
+**[Launch the calculator on GitHub Pages](https://5155414e.github.io/scientific-calculator/)**
+
+[Original hosted prototype](https://quan-fx570ex-plus.plushwasp128.chatgpt.site) (access may require permission).
 
 ## Project scope
 
@@ -40,6 +42,10 @@ Open http://localhost:8000 in a browser. For the automated checks, install Node.
 ```sh
 node tests/offline.cjs
 ```
+
+## GitHub Pages deployment
+
+GitHub Pages uses the `gh-pages` branch, with the contents of `main/dist` copied to its root. When the calculator source changes, update the deployment branch with the new static files before sharing the live version.
 
 ## Source and test status
 
