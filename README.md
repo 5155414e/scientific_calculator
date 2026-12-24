@@ -8,7 +8,7 @@ The project explores how mathematical tools can help students understand calcula
 
 ## Demo
 
-**[Launch the calculator on GitHub Pages](https://5155414e.github.io/scientific-calculator/)**
+**[Launch the calculator on GitHub Pages](https://5155414e.github.io/scientific_calculator/)**
 
 [Original hosted prototype](https://quan-fx570ex-plus.plushwasp128.chatgpt.site) (access may require permission).
 
