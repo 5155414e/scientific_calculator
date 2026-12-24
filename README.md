@@ -8,7 +8,7 @@ The project explores how mathematical tools can help students understand calcula
 
 ## Demo
 
-[Try the current online prototype](https://quan-fx570ex-plus.plushwasp128.chatgpt.site)
+[Try the current online prototype](https://quan-fx570ex-plus.plushwasp128.chatgpt.site) (access may require permission).
 
 ## Project scope
 
@@ -17,7 +17,7 @@ The project explores how mathematical tools can help students understand calcula
 - Integration and polynomial equation support
 - User interface and usability improvements
 
-The exact supported functions will be documented after a source-code and functional audit.
+Automated tests in the imported version cover arithmetic, fractions, settings, equations (including 2–4 unknowns and cubic/quartic roots), custom integration graphs, matrices, statistics, all 12 mode initialisations and service-worker offline behaviour. They do not establish complete numerical or device parity.
 
 ## My contribution
 
@@ -27,13 +27,25 @@ I defined feature requirements, requested improvements to the calculator and its
 
 This project was developed with AI assistance, including support for code generation, implementation and debugging. My contributions are the problem definition, feature requirements, design decisions and iterative feedback described above. I do not claim to have independently written all of the source code.
 
-## Repository status
+## Run locally
 
-This repository currently contains project documentation. Source code, screenshots, reproducible setup instructions and verified test cases will be added after review.
+With Python installed, start a static server from the repository root:
+
+```sh
+python3 -m http.server 8000 --directory dist
+```
+
+Open http://localhost:8000 in a browser. For the automated checks, install Node.js and run:
+
+```sh
+node tests/offline.cjs
+```
+
+## Source and test status
+
+Imported the existing Site version 13 source (24 December 2026). The included offline test suite passed in the review environment. The source retains its original project branding; it is an independent educational prototype, not an official calculator product.
 
 ## Next steps
 
-- [ ] Review the current source and dependencies
-- [ ] Document verified features and limitations
-- [ ] Add demo screenshots and test cases
-- [ ] Publish reviewed source code
+- [ ] Create demo screenshots
+- [ ] Expand numerical reference tests and document limitations
