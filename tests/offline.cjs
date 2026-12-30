@@ -9,7 +9,7 @@ let gateway = false;
 let networkRequests = 0;
 const memory = new Map();
 const handlers = new Map();
-const mime = {'.html':'text/html','.js':'application/javascript','.webmanifest':'application/manifest+json','.png':'image/png'};
+const mime = {'.css':'text/css','.html':'text/html','.js':'application/javascript','.webmanifest':'application/manifest+json','.png':'image/png'};
 let activated = false;
 const caches = {
   async open(name) {
@@ -63,7 +63,7 @@ async function ready() {
   await dispatchLifecycle('activate');
   assert.ok(activated);
   assert.equal(await ready(),true);
-  assert.equal(networkRequests,6);
+  assert.equal(networkRequests,9);
   // Simulate a cold navigation and loading all bundled resources without internet.
   online=false;
   const html = await (await request(origin)).text();
@@ -79,23 +79,42 @@ async function ready() {
     assert.equal(result.headers.get('content-type'),'image/png');
     assert.ok((await result.arrayBuffer()).byteLength>1000);
   }
-  assert.equal(networkRequests,6,'offline restart must not request network');
+  assert.equal(networkRequests,9,'offline restart must not request network');
   assert.equal(await ready(),true);
   assert.equal(await request(origin+'api/private','cors'),undefined);
   assert.equal(await request('https://elsewhere.example/'),undefined);
   assert.equal(await request(origin,'navigate','POST'),undefined);
   // Evaluate calculator functions using the HTML fetched from the offline cache.
   const code = html.match(/<script>\s*([\s\S]*?)<\/script>/)[1];
-  const item = {classList:{toggle(){}},style:{},scrollBy(){},getContext:()=>new Proxy({},{get:()=>()=>{}})};
+  const curves=await (await request(origin+'curves.js','cors')).text();
+  const graph=await (await request(origin+'graph.js','cors')).text();
+  assert.match(await (await request(origin+'graph.css','cors')).text(),/#graphPanel/);
+  const elements=new Map();
+  const item = {setAttribute(){},setSelectionRange(a,b){this.selectionStart=a;this.selectionEnd=b},classList:{toggle(){}},style:{},scrollBy(){},getContext:()=>new Proxy({},{get:()=>()=>{}})};
   const calc = {
-    document:{querySelectorAll:()=>[],addEventListener(){},getElementById:()=>item},
+    document:{querySelectorAll:()=>[],addEventListener(){},getElementById(id){
+      if(!elements.has(id))elements.set(id,{...item});
+      return elements.get(id);
+    }},
     window:{},requestAnimationFrame:f=>f(),assert,console
   };
+  vm.runInNewContext(curves,calc);
+  vm.runInNewContext(graph,calc);
   vm.runInNewContext(code,calc);
   vm.runInNewContext(`
     const keys=t=>t.split(' ').forEach(handleKey);
     for(const mode of MODES){switchMode(mode.id);renderLCD()}
-    switchMode('comp');keys('2 ADD 3 EQ');assert.equal(S.result,'5');
+    switchMode('comp');keys('4 ADD');
+    GraphPanel.toggle();
+    keys('X X2 DOWN 2 X EQ');
+    const graphResults=()=>document.getElementById('gp-list').innerHTML;
+    assert.ok(graphResults().includes('(2, 4)'));
+    assert.match(document.getElementById('gp-plot').innerHTML,/data-face/);
+    keys('RIGHT');assert.match(graphResults(),/y-axis/);
+    keys('RIGHT');assert.ok(graphResults().includes('4/3'));
+    GraphPanel.toggle();keys('1 EQ');assert.equal(S.result,'5');
+    console.log('PASS: offline graph keypad, intersections, axes, area and calculator state restoration.');
+    keys('AC 2 ADD 3 EQ');assert.equal(S.result,'5');
     keys('AC 1 FRAC 2 RIGHT ADD 1 FRAC 3 EQ');assert.equal(S.result,'5/6');
     keys('LEFT LEFT DEL 4 EQ');assert.equal(S.result,'3/4');
     keys('AC SIN 3 0 EQ');assert.ok(Math.abs(S.ans-0.5)<1e-10);assert.equal(S.expr,'sin(30');
@@ -206,7 +225,7 @@ async function ready() {
     switchMode('stat');keys('1 EQ 2 EQ 3 EQ 4 EQ');assert.match(calcStat(),/2.5/);
     console.log('Offline calculator arithmetic, fractions, settings, equation, matrix and statistics passed; all 12 modes initialized.');
   `,calc);
-  assert.equal(networkRequests,6);
+  assert.equal(networkRequests,9);
   online=true;gateway=true;
   await assert.rejects(dispatchLifecycle('install'),/Missing app asset/);
   assert.equal(await ready(),true,'failed refresh must leave installed cache intact');

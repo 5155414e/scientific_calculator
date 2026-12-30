@@ -1,9 +1,12 @@
 /* The generated cache ID changes whenever a bundled app asset is updated. */
-const CACHE_NAME = 'fx570ex-plus-12ec891a401b4338';
+const CACHE_NAME = 'fx570ex-plus-22882d2d65ea1208';
 const scope = new URL(self.registration.scope);
 const bundle = [
   ['./', 'text/html'],
   ['./pwa.js', 'javascript'],
+  ['./curves.js', 'javascript'],
+  ['./graph.js', 'javascript'],
+  ['./graph.css', 'text/css'],
   ['./manifest.webmanifest', 'json'],
   ['./icons/icon-192.png', 'image/png'],
   ['./icons/icon-512.png', 'image/png'],

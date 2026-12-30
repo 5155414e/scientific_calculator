@@ -15,11 +15,21 @@ The project explores how mathematical tools can help students understand calcula
 ## Project scope
 
 - Scientific calculations and equation-solving workflows
-- Mathematical graph visualisation
+- On-screen comparison of up to three linear, quadratic or cubic equations
 - Integration and polynomial equation support
 - User interface and usability improvements
 
-Automated tests in the imported version cover arithmetic, fractions, settings, equations (including 2–4 unknowns and cubic/quartic roots), custom integration graphs, matrices, statistics, all 12 mode initialisations and service-worker offline behaviour. They do not establish complete numerical or device parity.
+Automated tests cover arithmetic, fractions, settings, equations (including 2–4 unknowns and cubic/quartic roots), custom integration graphs, matrices, statistics, all 12 mode initialisations and service-worker offline behaviour. They do not establish complete numerical or device parity.
+
+## Graph equations
+
+Tap **Graph** in the top right, enter one to three equations, then choose **Plot equations**. Use the variable button to switch between `y = f(x)` and `x = f(y)`. Enter expressions with the keypad, type them or paste the equations on separate lines.
+
+- **Intersections** lists the coordinates for each pair and identifies tangencies, disjoint curves and identical curves.
+- **Axes** shows each curve’s x- and y-intercepts.
+- **Area** shows the total of all bounded regions, counting each region once. Select a shaded region to inspect it. A coordinate axis counts as a boundary when entered as `y = 0` or `x = 0`.
+
+For example, `y = x`, `y = -x` and `y = 2` form a triangle with area 4 square units. Calculations use floating-point arithmetic. Very close roots and extreme coefficients can reduce accuracy.
 
 ## My contribution
 
@@ -41,6 +51,7 @@ Open http://localhost:8000 in a browser. For the automated checks, install Node.
 
 ```sh
 node tests/offline.cjs
+node tests/curves.cjs
 ```
 
 ## GitHub Pages deployment

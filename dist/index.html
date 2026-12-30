@@ -527,7 +527,9 @@ body{width:100%}button{touch-action:manipulation}.lcd-body{scrollbar-width:thin}
 #plot text{stroke:none}
 #plot div{font-variant-numeric:tabular-nums;line-height:14px;flex-wrap:wrap}
 #lcdBody:has(#plot svg) .lcd-result{font-size:12px!important}
-</style></head>
+</style>
+<link rel="stylesheet" href="./graph.css">
+</head>
 <body>
 
 <div class="topbar">
@@ -545,12 +547,20 @@ body{width:100%}button{touch-action:manipulation}.lcd-body{scrollbar-width:thin}
     <div class="calc-header">
       <div class="brand-main">5155414e</div>
       <div class="model-name">fx-570EX</div>
+      <button id="graphsButton" type="button" aria-label="Graph equations" aria-pressed="false" aria-controls="graphPanel" onclick="GraphPanel.toggle()">
+        <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8">
+          <path d="M3 3v18h18" opacity=".62"/>
+          <path d="M5 5q7 26 16-1M5 18 21 7"/>
+          <circle cx="17.8" cy="9.2" r="2.5" fill="currentColor" stroke="none"/>
+        </svg>Graph
+      </button>
     </div>
 
     <div class="lcd-frame">
       <div class="lcd-screen" id="lcdScreen">
         <div class="lcd-status" id="lcdStatus"></div>
         <div class="lcd-body" id="lcdBody"></div>
+        <section id="graphPanel" aria-label="Graph equations" hidden></section>
       </div>
     </div>
 
@@ -641,6 +651,8 @@ body{width:100%}button{touch-action:manipulation}.lcd-body{scrollbar-width:thin}
 
 </div>
 
+<script src="./curves.js"></script>
+<script src="./graph.js"></script>
 <script>
 
 function setTheme(name) {
@@ -2411,7 +2423,7 @@ function evalSheetCell(text){
 }
 
 const initial=JSON.stringify(state);
-document.addEventListener('click',e=>{if(e.target.closest('#lcdScreen'))editing=false},true);
+document.addEventListener('click',e=>{if(e.target.closest('#lcdScreen')&&!e.target.closest('#graphPanel'))editing=false},true);
 function changeBase(b){
  const v=parseInt(state.baseN.buf||'0',state.baseN.base);
  if(Number.isSafeInteger(v)){state.baseN.buf=v.toString(b).toUpperCase();state.baseN.base=b}
@@ -2722,6 +2734,7 @@ function navigate(key){
  editPos=null;return false
 }
 function handleKey(key) {
+ if(typeof GraphPanel!=='undefined'&&GraphPanel.active){GraphPanel.key(key);return}
  if(setupKey(key)||equationKey(key)||editorKey(key))return;
 if(navigate(key))return;
 if(utility(key)||advanced(key)||intercept(key))return;
@@ -2840,6 +2853,7 @@ document.querySelectorAll('[data-key]').forEach(el => {
 renderLCD();
 document.addEventListener('keydown',e=>{
  if(e.ctrlKey||e.altKey||e.metaKey)return;
+ if(typeof GraphPanel!=='undefined'&&GraphPanel.active){GraphPanel.keyboard(e);return}
  const k=/^\d$/.test(e.key)?e.key:({Enter:'EQ','=':'EQ',Backspace:'DEL',Escape:'AC','+':'ADD','-':'SUB','*':'MUL','/':'DIV','^':'POW','(':'LPAREN',')':'RPAREN','.':'DOT',x:'X',i:'ENG',ArrowUp:'UP',ArrowDown:'DOWN',ArrowLeft:'LEFT',ArrowRight:'RIGHT'})[e.key];
  if(k){e.preventDefault();handleKey(k)}
 });

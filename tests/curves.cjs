@@ -1,0 +1,52 @@
+const assert=require('node:assert/strict');
+const M=require('../dist/curves.js');
+const analyse=(...ss)=>M.analyse(ss.map((s,i)=>M.parse(s,'y',i)));
+const near=(x,y)=>assert.ok(Math.abs(x-y)<1e-9*Math.max(1,Math.abs(y)),x+' vs '+y);
+function area(ss,v,n) {
+  const r=analyse(...ss);
+  near(r.area,v);
+  assert.equal(r.faces.length,n,ss.join(', '));
+  near(analyse(...ss.slice().reverse()).area,v);
+  return r;
+}
+assert.deepEqual(M.parse('y = 1/2x² − 3x + 1').p,[1,-3,.5]);
+assert.deepEqual(M.parse('(x-1)(x+2)(x-3)').p,[6,-5,-2,1]);
+assert.deepEqual(M.parse('2x + 3y = 6').p,[2,-2/3]);
+assert.deepEqual(M.parse('x = y³ + y').p,[0,1,0,1]);
+assert.equal(M.parse('x = 4').swap,true);
+assert.equal(M.parse('2','x').swap,true);
+assert.equal(M.parse('-x^2').p[2],-1);
+for (const s of ['x^4','1/x','x/0','x²+y²=9','<script>','(x+1))','x+','x=y=x','x=','()','x*y=4'])assert.throws(()=>M.parse(s),Error,s);
+let c=analyse('y=x²-4','x=y²-4','x=0').curves;
+assert.deepEqual(c[0].axes.x.map(p=>p.x),[-2,2]);
+assert.deepEqual(c[1].axes.y.map(p=>p.y),[-2,2]);
+assert.equal(c[2].axes.y,null);
+assert.deepEqual(c[1].axes.x,[{x:-4,y:0}]);
+assert.equal(analyse('x²+1').curves[0].axes.x.length,0);
+assert.equal(analyse('0').curves[0].axes.x,null);
+const tri=area(['x','−x','2'],4,1);
+assert.ok(tri.pairs.every(p=>p.points.length===1&&!p.area));
+area(['x=0','0','x+y=4'],8,1);
+area(['x²','2x'],4/3,1);
+area(['x²','x=y²'],1/3,1);
+area(['x³-x','0'],.5,2);
+area(['x²','0','1'],4/3,1);
+area(['x','x²','x³'],1/2,3);
+area(['4-4y-4y²-y³','4-2y-2y²','4-x'],37/12,3);
+area(['x²','x²','1'],4/3,1);
+area(['x=1','x=-1','x=4'],0,0);
+assert.equal(area(['x+2','x+1'],0,0).pairs[0].points.length,0);
+assert.equal(area(['2x+1','x=(y-1)/2'],0,0).pairs[0].coincident,true);
+assert.equal(analyse('3x+7','x=(y-7)/3').pairs[0].coincident,true);
+assert.equal(area(['(x-1)²','0'],0,0).pairs[0].points[0].tangent,true);
+assert.equal(area(['4x³-3x','x=4y³-3y'],13/4,8).pairs[0].points.length,9);
+let count=0;
+for(let a=-5;a<4;a++)for(let b=a+1;b<5;b++)for(let d=b+1;d<=5;d++){
+  const poly=[-a*b*d,a*b+a*d+b*d,-a-b-d,1];
+  const F=t=>t*(poly[0]+t*(poly[1]/2+t*(poly[2]/3+t/4)));
+  const expected=Math.abs(F(b)-F(a))+Math.abs(F(d)-F(b));
+  const r=area(['(x-'+a+')(x-'+b+')(x-'+d+')','0'],expected,2);
+  r.pairs[0].points.forEach((p,i)=>near(p.point.x,[a,b,d][i]));
+  count++;
+}
+console.log('PASS: graph inputs, axes, crossings, tangencies, overlaps, enclosed regions and '+count+' cubic area cases.');
