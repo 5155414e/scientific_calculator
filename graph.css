@@ -1,0 +1,69 @@
+/* In-screen graph comparison */
+.calc-shell .calc-header{align-items:center;padding:0 3px 10px;gap:9px}
+.calc-header .model-name{margin-left:auto}
+#graphsButton{
+  display:inline-flex;align-items:center;justify-content:center;gap:4px;height:32px;
+  padding:0 9px 0 6px;border-radius:10px;border:1px solid #ffffffa8;
+  color:#47313c;background:linear-gradient(#fff7f9,#f0dbe1);font:700 13px system-ui,sans-serif;
+  box-shadow:0 2px 3px #26001530,inset 0 1px #fff8;cursor:pointer
+}
+.theme-black #graphsButton{background:linear-gradient(#444850,#24262b);color:#f8f6fa;border-color:#fff4}
+#graphsButton[aria-pressed=true]{background:#233f35;color:#fff;box-shadow:inset 0 2px 4px #0004}
+#graphsButton svg{width:22px;height:22px;stroke-linecap:round;stroke-linejoin:round}
+#lcdScreen.gp-open{display:block;max-height:none;height:auto;min-height:0;filter:none!important;padding:7px}
+.gp-open #lcdStatus,.gp-open #lcdBody,#graphPanel[hidden]{display:none}
+#graphPanel{font:500 14px system-ui,-apple-system,sans-serif;color:#172d24}
+#graphPanel button,#graphPanel input{font:inherit;color:inherit;background:none;border:0;min-width:0;padding:0}
+#graphPanel button{cursor:pointer;min-height:30px;border-radius:6px;line-height:1.1}
+#graphPanel button:active{background-color:#253a3233}
+#graphPanel button:focus-visible,#graphsButton:focus-visible{outline:2px solid #207d60;outline-offset:-2px}
+#graphPanel .gp-head{display:flex;justify-content:space-between;align-items:center;gap:4px;margin-bottom:6px}
+#graphPanel .gp-head strong{font-size:16px;padding-left:3px;letter-spacing:-.02em}
+#graphPanel .gp-head>button{font-size:13px;padding:0 8px;font-weight:650;background:#29403212}
+#graphPanel .gp-row{display:grid;grid-template-columns:24px 38px 1fr 29px;gap:2px;align-items:center;margin-bottom:5px;
+  padding:2px 2px 2px 6px;border-radius:8px;background:#fafff9a3;border:1px solid #7c938449}
+#graphPanel .gp-row.gp-current{box-shadow:inset 0 0 0 1px var(--ink);border-color:var(--ink);background:#f6fbf6}
+.gp-badge{background:var(--ink);color:white;display:inline-flex;justify-content:center;align-items:center;min-width:21px;height:21px;
+ border-radius:6px;font:700 13px system-ui,sans-serif;vertical-align:middle}
+#graphPanel .gp-row input{
+  font:500 18px 'Cambria Math','Times New Roman',serif;outline:0;line-height:32px;width:100%;
+  user-select:text;-webkit-user-select:text;caret-color:var(--ink);background:none
+}
+#graphPanel .gp-row input::placeholder{font:400 14px system-ui;color:#65786f}
+#graphPanel .gp-var{font:italic bold 17px Georgia,serif;color:var(--ink);background:#283e3010}
+#graphPanel [data-erase]{font-size:20px;color:#56695c}
+#gp-keys{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;margin-top:7px}
+#gp-keys button{font:italic 600 18px Georgia,serif;background:#273e3014;border:1px solid #22362722;min-height:33px}
+#gp-error{font-size:13px;color:#9e2035;font-weight:600;margin-top:5px}
+#gp-error:empty{display:none}
+#graphPanel .gp-plot-btn{display:block;width:100%;margin-top:7px;font-weight:700;color:#fff;background:#193e31;min-height:36px}
+#graphPanel .gp-plot-btn:active{background:#305847}
+#graphPanel .gp-legend,#graphPanel .gp-zoom{display:flex;align-items:center;gap:1px}
+#graphPanel .gp-legend button{width:27px}
+#graphPanel .gp-zoom{border-radius:7px;background:#263f3214}
+#graphPanel .gp-zoom button{width:32px;font-size:18px}
+#graphPanel [data-do=fit]{font-size:13px;font-weight:700}
+#gp-plot{background:#f3f8f3;overflow:hidden;border-radius:7px;box-shadow:0 0 0 1px #2c443329;touch-action:none;cursor:grab}
+#gp-plot:active{cursor:grabbing}
+#gp-plot svg{display:block;width:100%;height:auto}
+#gp-plot [data-hit],#gp-plot [data-face]{cursor:pointer}
+#gp-plot .gp-labels{fill:#365141;font:500 12.5px system-ui;paint-order:stroke;stroke:#f3f8f3;stroke-width:2.6px;pointer-events:none}
+#gp-plot .gp-axis{font:italic bold 15px Georgia,serif}
+#gp-tabs{display:grid;grid-template-columns:1.9fr 1fr 1fr;background:#34523f13;border-radius:7px;padding:2px;margin:7px 0 4px}
+#gp-tabs button{font-size:13px;font-weight:700}
+#gp-tabs [aria-pressed=true]{background:#193e31;color:#fff}
+#gp-list{position:relative;overflow:auto;max-height:119px;overscroll-behavior:contain;scrollbar-width:thin}
+#gp-list .gp-item{display:flex;width:100%;gap:4px;align-items:center;justify-content:space-between;border-bottom:1px solid #213b2821;
+ min-height:35px;padding:5px 4px;text-align:left;border-radius:4px;font-size:13px}
+#gp-list .gp-item span:first-child{white-space:nowrap;font-weight:650}
+#gp-list .gp-item span:last-child{font-variant-numeric:tabular-nums;text-align:right;overflow-wrap:anywhere;line-height:1.3}
+#gp-list .gp-item:first-child span:empty+span{margin:auto;text-align:center}
+#gp-list .gp-item.gp-chosen{background:#f7fcf5}
+.gp-and{margin:0 3px}.gp-item i{display:inline-block;width:12px;height:12px;margin-right:5px;border-radius:3px}
+@media(max-width:340px){
+  .calc-header .brand-main{font-size:14px;letter-spacing:.07em}
+  .calc-header .model-name{font-size:12px}
+  #graphsButton{font-size:12px;padding-right:5px}
+  #graphPanel .gp-legend button{width:25px}
+  #graphPanel .gp-zoom button{width:28px}
+}
